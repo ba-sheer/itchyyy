@@ -1,37 +1,38 @@
+
 <script>
-    let {ratings,mine,median}=$props();
-    const H = 360;
-    let wrapW = $state(960);
+  
+  let { ratings, mine, median } = $props();
 
-    const n = $derived(ratings.length);
-    const max = $derived(Math.max(...ratings,1));
-    const cols = $derived(Math.max(1,Math.min(n,Math.floor(wrapW/4))));
+  const H = 360;
+  let wrapW = $state(960);
 
-    const px = $derived(Math.max(1,Math.floor(wrapW/cols)));
-    const bw = $derived(px > 1? px-1:1);
-    const width = $derived(cols * px);
-    const mid = $derived(Math.round(width /2));
+  const n = $derived(ratings.length);
+  const max = $derived(Math.max(...ratings, 1));
+  const cols = $derived(Math.max(1, Math.min(n, Math.floor(wrapW / 4))));
+  const px = $derived(Math.max(1, Math.floor(wrapW / cols)));
+  const bw = $derived(px > 1 ? px - 1 : 1);
+  const width = $derived(cols * px);
+  const mid = $derived(Math.round(width / 2));
 
-    const myIndex = $derived.by(()=>{
-        const first = ratings.indexOf(mine);
-        if(first === -1) return Math.min(n-1,ratings.filter((r)=>r<mine).length);
-        return Math.floor((first + ratings.lastIndexOf(mine))/2);
+  const myIndex = $derived.by(() => {
+    const first = ratings.indexOf(mine);
+    if (first === -1) return Math.min(n - 1, ratings.filter((r) => r < mine).length);
+    return Math.floor((first + ratings.lastIndexOf(mine)) / 2);
+  });
+
+
+  const bars = $derived.by(() => {
+    return Array.from({ length: cols }, (_, i) => {
+      const lo = Math.floor((i * n) / cols);
+      const hi = Math.max(lo + 1, Math.floor(((i + 1) * n) / cols));
+      let sum = 0;
+      for (let k = lo; k < hi; k++) sum += ratings[k];
+      const v = sum / (hi - lo);
+      const h = v <= 0 ? 1 : Math.max(2, Math.round((v / max) * (H - 10)));
+      return { h, me: myIndex >= lo && myIndex < hi };
     });
-
-    const bars = $derived.by(()=>{
-        return Array.from({length:cols},(_,i)=>{
-            const lo = Math.floor((i* n)/cols);
-            const hi = Math.floor(lo + 1,Math.floor(((i+1)*n)/cols));
-            let sem = 0;
-            for(let k = lo;k<hi;k++)sum += ratings[k];
-            const v = sum / (hi- lo);
-            const h = v <= 0 ? 1: Math.max(2,Math.round((v/max)*(H-10)));
-            return {h, me:myIndex >= lo && myIndex <hi};
-        });
-
-    });
+  });
 </script>
-
 
 <div class="wrap" bind:clientWidth={wrapW}>
   <div class="box" style="width:{width}px">
