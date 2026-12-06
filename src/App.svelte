@@ -61,8 +61,21 @@
         </div>
         <p class="how">each bar is one game (or the average of a few neighbours in big jams),from fewest to most yours is pink one</p>
         <p class="fresh">
-            
+            data read from itch.io at {at(data.jam.fetchedAt)} · 
+            {#if left >0}
+                next refresh in {clock(left)} (about{at(data.jam.nextRefreshAt)})
+                {:else}
+                newer data is ready <button class="linkbtn" onclick={run} disabled={loading}>refresh now</button>
+            {/if}
         </p>
+            <p class="verdict rv" use:reveal>{info.verdict}</p>
+
+    <section class="facts rv" use:reveal>
+      <div style="--c:#d6e4fa;--r:-3deg"><b>{n(data.stats.games)}</b>games</div>
+      <div style="--c:#f9d9e6;--r:2deg"><b>{n(data.you.percentile)}%</b>got fewer ratings</div>
+      <div style="--c:#e3dcfa;--r:-3deg"><b>{n(data.stats.median)}</b>median ratings</div>
+    </section>
+    
     </main>
 {/if}
 </header>
