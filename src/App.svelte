@@ -2,7 +2,8 @@
     import {analze}from './lib/api';
     import {explain}from './lib/explain';
     import {n,ord} from './lib/format';
-    
+    import {reveal}from './lib/reveal';
+    import{parseLink,HELP_STEPS} from '../lib/parse-url';
 
 
     let url = $state('');
@@ -10,6 +11,8 @@
     let error = $state('');
     let loading = $state(false);
     let helpOpen = $state(false);
+
+
 </script>
 <header class="hero">
 <h1>itchyyy</h1>
