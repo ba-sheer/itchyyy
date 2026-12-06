@@ -17,15 +17,21 @@ http.createServer(async(req,res)=>{
         return res.end();
     }
     if (u.pathname.startsWith("/api/")){
-        if(u.pathname === "api/analyze") return handleAnalyze(req,res);
+        if (u.pathname === "/api/analyze") return handleAnalyze(req, res);
         res.writeHead(404,{"content-type":"application/json"});
         return res.end(JSON.stringify({error:"unknown api route"}));
     }
-    const file = path.join(root,u.pathname === "/"?"index.html":path.normalize(u.pathname));
-    if(file.startsWith(root)){
-        res.writeHead(403);
-        return res.end();
-    }
+    const file = path.resolve(
+  root,
+  "." + (u.pathname === "/" ? "/index.html" : u.pathname)
+);
+
+const relative = path.relative(root, file);
+
+if (relative.startsWith("..") || path.isAbsolute(relative)) {
+  res.writeHead(403);
+  return res.end();
+}
     try{
         const body = await readFile(file);
         res.writeHead(200,{"content-type":types[path.extname(file)]||"application/octet-stream"});

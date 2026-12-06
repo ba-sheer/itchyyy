@@ -17,7 +17,7 @@
 <style>
   ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; }
   li { display: grid; grid-template-columns: 190px 1fr 150px; gap: 14px; align-items: center; padding: 4px 0; }
-  i { height: 22px; width: var(--w); min-width: 6px; background: var(--c); box-shadow: 4px 4px 0 #00000055; }
+  i  { display: block; height: 22px; width: var(--w); min-width: 6px; background: var(--c);box-shadow: 4px 4px 0 #00000055;}
   b { font-weight: 400; text-align: right; }
   li.you { background: #ffffff10; outline: 4px solid var(--frame); }
   li.you span, li.you b { color: var(--salmon); }
