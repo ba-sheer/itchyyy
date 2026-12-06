@@ -1,6 +1,8 @@
 <script>
-    import { run } from 'svelte/legacy';
     import {analze}from './lib/api';
+    import {explain}from './lib/explain';
+    import {n,ord} from './lib/format';
+    
 
 
     let url = $state('');
